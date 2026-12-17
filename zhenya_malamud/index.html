@@ -1,0 +1,170 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Женя и посылка из Лондона</title><style>
+*{box-sizing:border-box}html,body{margin:0;background:#0b1021;color:#fff3ce;font-family:ui-monospace,Consolas,'Courier New',monospace;min-height:100%;touch-action:manipulation}body{display:grid;place-items:center;min-height:100dvh;padding:10px}main{width:min(100%,850px)}header{display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;color:#a8bad6;font-size:12px;letter-spacing:1px}button{font:inherit;color:#fff3ce;background:#243553;border:2px solid #65799a;border-radius:3px;padding:9px 13px;box-shadow:0 3px 0 #090e1d;cursor:pointer;touch-action:none}button:active{transform:translateY(2px);box-shadow:none;background:#516783}button:focus-visible{outline:3px solid #ffdb68}.frame{position:relative;border:5px solid #323f60;box-shadow:0 0 0 2px #0c1121,0 0 0 4px #586a88,0 14px 45px #0009;background:#131c32;overflow:hidden;aspect-ratio:16/9}canvas{display:block;width:100%;height:100%;image-rendering:pixelated;touch-action:none}.scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#090d210d 0 1px,transparent 1px 4px)}.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px;background:#09132abb}.overlay[hidden],.dialog[hidden],.controls[hidden]{display:none}h1{font-size:clamp(23px,5.5vw,48px);line-height:1.03;margin:5px 0;color:#ffda68;text-shadow:3px 3px #a34e58,5px 5px #101529;letter-spacing:-1px}h2{font-size:clamp(14px,3vw,25px);margin:5px 0;color:#fff3ce}.overline{color:#7de3d5;font-size:clamp(9px,1.8vw,14px);letter-spacing:2px}.overlay p{font-size:clamp(10px,2vw,16px);margin:9px 0 13px;max-width:530px;line-height:1.4}.primary{background:#b74856;border-color:#ffd16b;font-weight:bold;min-width:130px;color:white}.dialog{position:absolute;bottom:0;left:0;right:0;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px;padding:8px;background:#111a32f5;border-top:3px solid #f5cf77;min-height:30%;font-size:clamp(11px,2.2vw,18px);line-height:1.23;cursor:pointer}.portrait{width:clamp(54px,12vw,104px);aspect-ratio:1;object-fit:cover;image-rendering:pixelated;border:2px solid #f5cf77;background:#263b55}.speaker{display:block;color:#ffd16b;font-size:.8em;margin-bottom:4px;font-weight:bold}.hud{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;gap:6px;background:#0d1832e6;padding:5px 8px;font-size:clamp(9px,1.8vw,15px);pointer-events:none;color:#fff3ce}.controls{display:flex;gap:8px;justify-content:space-between;align-items:center;margin:13px 0 0}.controls button{min-width:63px;min-height:48px;font-size:20px}.controls .skip{font-size:11px;min-width:auto;min-height:36px;opacity:.75}.info{text-align:center;min-height:32px;margin:9px 0 0;font-size:clamp(11px,1.8vw,15px);line-height:1.35;color:#aabbd5}.choice{position:absolute;bottom:9px;left:5%;right:5%;display:flex;gap:5px;justify-content:center;flex-wrap:wrap}.choice[hidden]{display:none}.choice button{font-size:clamp(10px,2vw,15px);padding:7px;background:#344b67}.endphoto{max-width:50%;max-height:38%;object-fit:cover;border:3px solid #ffda68;image-rendering:auto}.endtext{font-size:clamp(10px,1.9vw,16px)!important;margin:4px!important}.gallery{display:flex;gap:6px;align-items:center;justify-content:center}.gallery button{padding:4px 8px;font-size:11px}@media(max-width:520px){.dialog{gap:5px;padding:5px}.frame{border-width:3px}.controls button{min-width:55px}.overlay{padding:7px}.overlay p{margin:5px 0 7px}.primary{padding:6px 9px}.hud{padding:3px 5px}}
+
+.dialog{grid-template-columns:auto minmax(0,1fr);min-height:35%;align-items:center}.portrait[hidden]{display:none}.dialog:has(.portrait[hidden]){grid-template-columns:minmax(0,1fr)}.overlay.album{background:#111b30f7;justify-content:flex-start;gap:4px;padding:clamp(5px,1.3vw,13px)}.album h2{margin:0;font-size:clamp(12px,2.7vw,22px)}.album .albumgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;min-height:0;flex:1}.albumgrid button{padding:3px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:clamp(9px,1.7vw,14px)}.albumgrid img{width:100%;min-height:0;height:clamp(48px,18vw,145px);object-fit:contain;background:#0a1020}.album .feedback{min-height:1.2em;margin:0;font-size:clamp(10px,1.8vw,15px);color:#ffda68}.codeinput{display:flex;gap:7px;align-items:center;justify-content:center}.codeinput input{background:#0e192c;border:2px solid #ffd16b;color:#fff3ce;font: bold 24px monospace;width:100px;text-align:center;letter-spacing:4px;border-radius:3px}.endphoto{max-height:37%;max-width:55%}.endtext{line-height:1.25!important}.controls .skip{display:none}.overlay.endcard{background:#111a32d9}.overlay.endcard h2{margin:2px}.overlay.endcard p{margin:4px 0}.overlay.endcard .gallery button{min-height:26px}.hud{z-index:1}.overlay{z-index:2}.dialog{z-index:3}.choice{z-index:4}.overlay.album{padding-top:12px}@media(max-width:520px){.frame{aspect-ratio:4/3}canvas{height:auto;aspect-ratio:16/9;background:#101a2e}.dialog{font-size:13px;min-height:32%}.portrait{width:clamp(54px,16vw,76px)}.overlay p{font-size:12px}.albumgrid img{height:clamp(65px,24vw,120px)}.overlay.endcard .endphoto{max-height:34%}.endtext{font-size:12px!important}.hud{font-size:10px}.overlay .primary{min-height:34px}}
+
+@media(max-width:380px){.dialog{font-size:12px}.overlay.album{padding:6px}.albumgrid img{height:clamp(52px,20vw,95px)}.overlay.endcard p{font-size:11px!important}.gallery{gap:3px}.gallery button{padding:3px 5px}.codeinput input{width:86px}}
+body:has(.dialog:not([hidden])),body:has(#overlay.london:not([hidden])){cursor:pointer}
+</style><link rel="stylesheet" href="theme.css"></head><body><main><header><span>◆ 8-BIT BIRTHDAY CARTRIDGE / 2026</span><button id="sound" aria-label="Звук">♫ ЗВУК: ВКЛ</button></header><div class="frame"><canvas id="screen" width="1152" height="648" aria-label="Игровой экран"></canvas><div class="scan"></div><div class="hud" id="hud"><span id="stage">PRESS START</span><span id="score">♥ ♥ ♥</span></div><div class="overlay" id="overlay"></div><div class="dialog" id="dialog" aria-live="polite" hidden><img id="portrait" class="portrait" alt=""><div><span class="speaker" id="speaker"></span><span id="line"></span></div></div><div class="choice" id="choice" hidden></div></div><div class="controls" id="controls" hidden><div><button data-key="left" aria-label="Влево">◀</button> <button data-key="right" aria-label="Вправо">▶</button></div><button class="skip" id="skip">Пропустить</button><button data-key="jump" aria-label="Прыжок">A ↑</button></div><p class="info" id="info">Приключение в трёх главах.</p></main><script>
+'use strict';
+const $=id=>document.getElementById(id), c=$('screen'), g=c.getContext('2d');g.scale(3,3);g.imageSmoothingEnabled=false;
+const W=384,H=216, imgs={}; for(const n of ['zhenya','sergey','victor','alsu','manyunya','courier']){let im=new Image;im.src='assets/'+n+'.png';imgs[n]=im}
+const C={ink:'#18243c',white:'#fff4d0',snow:'#d9f3f2',gold:'#ffd46b',pink:'#e96b7b',teal:'#62c9b3',blue:'#526da3'};
+let mode='title',world='home',t=0,last=0,elapsed=0,px=192,py=0,vel=0,dist=0,score=0,objects=[],keys={},inv=0,dialogues=[],after=null,muted=false,flash=0,notice='',noticeT=0,photo=0,confetti=[],boss=0,grounded=true,summer=false;
+</script><script src="score.js"></script><script>
+'use strict';
+const rect=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};function poly(points,col){g.fillStyle=col;g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(Math.round(x),Math.round(y)):g.moveTo(Math.round(x),Math.round(y)));g.closePath();g.fill()}
+function txt(s,x,y,col=C.white,size=9,align='left'){g.fillStyle=col;g.font=`bold ${size}px monospace`;g.textAlign=align;g.fillText(s,Math.round(x),Math.round(y));g.textAlign='left'}function tile(x,y,w,h,col){rect(x,y,w,h,C.ink);rect(x+1,y+1,w-2,h-2,col)}function face(n,x,y,w=22,h=22){let im=imgs[n];if(im?.complete&&im.naturalWidth)g.drawImage(im,Math.round(x),Math.round(y),w,h);else{rect(x,y,w,h,'#d8a282');rect(x,y,w,5,'#382c35')}}
+const scenery=new Image();
+scenery.src='assets/scenes.png';
+function sparkle(x,y,phase){
+  const r=Math.round(Math.sin(t*3+phase)*2);
+  if(r<1)return;
+  rect(x-r,y,2*r+1,1,C.white);rect(x,y-r,1,2*r+1,C.white);
+}
+function landscape(){
+  const garden=world==='london',ski=world==='ski';
+  const row=garden?2:ski?1:0;
+  if(!scenery.naturalWidth)return;
+  const shift=mode==='dialog'?(garden?75:45):0;
+  g.imageSmoothingEnabled=true;
+  g.drawImage(scenery,0,row*512+2+shift,1024,508-shift,0,0,W,H);
+  g.imageSmoothingEnabled=false;
+  if(garden){
+    for(let i=0;i<5;i++){
+      const x=35+i*76+17*Math.sin(t+i),y=84+18*Math.cos(t*1.8+i*4),w=2+Math.round(Math.sin(t*12+i));
+      rect(x-w,y,w*2+1,3,C.ink);rect(x-w,y-1,w*2+1,3,i%2?'#ff92bd':C.gold);rect(x,y,1,4,C.ink);
+    }
+  }else{
+    for(let i=0;i<62;i++){
+      const x=(i*67+t*(4+i%5)+5*Math.sin(t+i)+W)%W,y=(i*37+t*(9+i%13))%H;
+      rect(x,y,i%4?1:2,i%4?1:2,'#ffffffdc');
+    }
+    if(!ski)for(let i=0;i<14;i++)sparkle(45+i*23,16+i*13%34,i*7);
+    if(ski)for(let i=0;i<44;i++){
+      const y=137+(i*31+dist)%79;
+      rect(30+i*71%325,y,2+i%5,1,'#99bdf480');
+      if(i%5===0)sparkle(30+i*71%325,y,i);
+    }
+  }
+}
+const outfits={
+  zhenya:['#10a295','#71f3cd','#075c72'],sergey:['#8491af','#f9ebd9','#495380'],
+  victor:['#4064cb','#83c9ff','#223c89'],alsu:['#da5378','#ffb894','#90275e'],
+  manyunya:['#8851ce','#ffbada','#572c89']
+};
+function sprite(n,x,y,walk=false,scale=1){
+  g.save();g.translate(Math.round(x),Math.round(y));g.scale(scale,scale);
+  const [coat,light,dark]=outfits[n],ski=world==='ski',step=walk?Math.round(Math.sin(t*14)*2):0;
+  const bob=walk?Math.abs(step):Math.round(.55*Math.sin(3*t+x));
+  rect(-10,31,21,3,'#1b215e55');rect(-7,33,15,2,'#1b215e33');
+  for(const d of [-1,1]){
+    const leg=d*4,dy=Math.min(0,d*step);
+    tile(leg-3,20+dy,7,11,'#38416a');rect(leg-2,22+dy,2,6,'#60648c');
+    tile(leg-3+(d<0?-1:0),28+dy,8,5,'#653e55');rect(leg-2,29+dy,4,1,'#e89865');
+    const arm=d*9,ay=12-d*step+bob;
+    tile(arm-3,ay,7,10,dark);rect(arm-2,ay+1,4,6,coat);
+    rect(arm-2,ay+6,5,2,light);tile(arm-2,ay+8,6,5,ski?'#d73053':'#f9ad78');
+  }
+  g.translate(0,bob);
+  tile(-9,9,19,15,dark);rect(-7,10,14,11,coat);rect(-7,12,2,8,light);
+  rect(-7,21,15,1,light);
+  if(n==='sergey')txt('DAD',1,19,C.white,6,'center');
+  else if(n==='manyunya')txt('♥',1,19,light,8,'center');
+  else {rect(0,12,1,9,dark);rect(1,12,1,8,light);rect(4,16,3,2,C.gold)}
+  if(ski||world==='home'){
+    const scarf=n==='zhenya'?'#ee3355':light;
+    rect(-10,10,20,3,scarf);rect(-7,12,4,6,scarf);rect(-7,16,4,1,C.white);
+  }
+  g.imageSmoothingEnabled=true;
+  g.imageSmoothingQuality='high';
+  const size=mode==='dialog'?39:mode==='title'?28:32;
+  face(n,-size/2,13-size,size,size);
+  if(n==='manyunya'){tile(4,15,10,11,C.white);rect(6,18,6,1,dark);rect(6,21,4,1,dark)}
+  g.restore();
+}
+function man(x,y){sprite('manyunya',x,y+4,false,.94)}
+function titleScene(){
+  ['victor','alsu','zhenya','sergey','manyunya'].forEach((n,i)=>{
+    const s=[1.32,1.48,1.78,1.48,1.19][i];
+    sprite(n,82+i*55,167-33*s-Math.max(0,Math.sin(t*3-i))*4,false,s);
+  });
+}
+function parcel(x,y){
+  rect(x-3,y+30,51,4,'#37235644');
+  tile(x,y,44,31,'#c2384e');rect(x+2,y+3,39,23,'#fb5962');
+  tile(x-2,y,48,7,'#fc805b');rect(x+19,y+1,7,29,C.gold);rect(x+20,y+1,2,28,C.white);
+  for(let i=0;i<2;i++){tile(x+10+i*13,y-6,12,7,C.gold);rect(x+13+i*13,y-4,6,3,'#c24542')}
+  tile(x+4,y+10,11,8,C.white);rect(x+6,y+12,6,1,C.ink);rect(x+6,y+14,4,1,C.ink);
+  tile(x+18,y+14,10,11,C.ink);tile(x+16,y+18,14,10,C.gold);rect(x+22,y+21,2,4,C.ink);
+  for(let i=0;i<6;i++)sparkle(x-4+i*10,y-10+Math.sin(i+t)*5,i);
+}
+function gate(x,y){
+  for(let d of [-1,1]){
+    tile(x+d*19-2,y-24,5,33,'#fe4a56');
+    for(let j=0;j<3;j++)rect(x+d*19-1,y-10+j*7,3,3,C.white);
+  }
+  tile(x-22,y-26,45,15,'#ff972f');rect(x-20,y-25,41,10,C.gold);
+  for(let d of [-1,1])for(let i=0;i<3;i++)rect(x+d*(10+i*4)-1,y-24+i%2*4,4,4,C.ink);
+  txt('★',x,y-14,C.ink,13,'center');sparkle(x+5,y-26,2);
+}
+function planter(o){
+  const x=o.x,y=170-o.h;
+  rect(x-3,169,o.w+6,3,'#30375b55');tile(x+2,y+6,o.w-4,o.h-6,'#ad4540');
+  rect(x+5,y+7,o.w-12,o.h-10,'#ef7649');tile(x,y+4,o.w,6,'#ff9b61');
+  for(let j=3;j<o.w-2;j+=5){
+    rect(x+j-2,y+1,6,4,'#14604c');rect(x+j,y,3,4,'#71b431');
+    rect(x+j-1,y-1,4,4,j%2?'#ff4886':'#fffde9');rect(x+j,y,2,2,C.gold);
+  }
+}
+
+function toast(s){notice=s;noticeT=2.4}function setHud(a,b){$('stage').textContent=a;$('score').textContent=b}function info(s){$('info').textContent=s}function hide(){ $('overlay').hidden=true;$('dialog').hidden=true;$('choice').hidden=true;$('controls').hidden=true;keys={}}
+function show(html){$('overlay').innerHTML=html;$('overlay').hidden=false}function talk(lines,fn){hide();mode='dialog';advanceHint();dialogues=lines.slice();after=fn;nextLine()}function nextLine(){if(mode!=='dialog')return;if(!dialogues.length){$('dialog').hidden=true;let f=after;after=null;f?.();return}let [n,s,p]=dialogues.shift();$('speaker').textContent=n;$('line').textContent=s;let el=$('portrait');el.hidden=!p;if(p)el.src='assets/'+p+'.png';else el.removeAttribute('src');$('dialog').hidden=false}
+function advanceHint(){info('Нажми в любом месте экрана или используй Enter.')}
+function advance(){
+  if(mode==='dialog') nextLine();
+  else if(mode==='london') londonTalk();
+}
+document.addEventListener('click',e=>{
+  if(!e.target.closest('button,input,form')) advance();
+},true);
+
+
+let digits=[], albumRound=0, skiGates=[], skiIndex=0, gateY=0, skiHit=false, tea=false, teaBumps=0, codeValue='', focusTime=0;
+const z=(line)=>['ЖЕНЯ',line,'zhenya'], m=line=>['МАНЮНЯ',line,'manyunya'], v=line=>['ВИТЯ',line,'victor'], a=line=>['АЛСУ',line,'alsu'], ser=line=>['СЕРЁЖА',line,'sergey'], q=line=>['КУРЬЕР',line,'courier'];
+function title(){hide();$('overlay').className='overlay';mode='title';world='home';summer=false;digits=[];dist=0;noticeT=0;confetti=[];setHud('NEW GAME','© FRIENDS 2026');info('Подарок с секретом. Три цифры. Одна история дружбы.');show('<div class="overline">8-BIT BIRTHDAY ADVENTURE</div><h1>ЖЕНЯ И ПОСЫЛКА<br>ИЗ ЛОНДОНА</h1><button class="primary" id="start">▶ START</button>');$('start').onclick=()=>{$('start').blur();start()}}
+function start(){music('intro');world='home';setHud('MISSISSAUGA / ДЕНЬ РОЖДЕНИЯ','КОД: ···');talk([q('Посылка из Лондона. Распишитесь здесь.'),z('Спасибо! А почему на ней замок?'),q('Не знаю. Мне поручили доставить коробку, а не понять отправителя.'),ser('От Вити и Алсу. Здесь QR-код и записка.'),m('«Женя, внутри подарок. Чтобы узнать код замка, пройди нашу игру о том, как мы познакомились и дружили». '),z('Витя, конечно. Алсу бы просто прислала подарок.'),m('Давай я открою ссылку, а ты играй. Код запишем вместе.')],()=>{world='ski';setHud('01 / QUEBEC','КОД: ···');talk([['ИГРА','Уровень 1. Квебек. Проедь через три золотых флажка, чтобы открыть первую цифру.'],z('Квебек! Мы с Серёжей поехали туда кататься на лыжах.'),m('А Витя тоже с вами поехал?'),z('Нет, с Витей мы как раз там и познакомились!'),m('И с тех пор дружите?'),z('Да. Видимо, удачно выбрали трассу.')],skiStart)})}
+function skiStart(){hide();mode='ski';world='ski';px=192;dist=0;skiIndex=0;gateY=45;skiGates=[112,264,176];skiHit=false;elapsed=0;setHud('01 / QUEBEC','ФЛАЖКИ 0/3');info('Веди пальцем или стрелками к золотому флажку. Пропустила? Он появится снова.');$('controls').hidden=false;$('controls').querySelector('[data-key=jump]').style.visibility='hidden'}
+function skiEnd(){if(mode!=='ski')return;digits.push(4);chime();world='ski';setHud('01 / QUEBEC','КОД: 4··');info('Первая цифра: 4.');talk([['ИГРА','Первая цифра: 4.'],m('А вы после этой поездки ещё встречались?'),z('Конечно. Мы с папой были на свадьбе Вити и Алсу, а Витя был на нашей.'),m('А фотографии остались?'),z('Давай посмотрим в семейном архиве. Может, там и следующая цифра.')],albumIntro)}
+function albumIntro(){world='album';setHud('02 / СЕМЕЙНЫЙ АРХИВ','КОД: 4··');talk([['ИГРА','Уровень 2. Семейный архив. Найди две фотографии по описаниям.'],m('О, семейный альбом! Можно я поищу?'),z('Давай. Там и Дания, и Канада, и столько всего с тех пор.')],()=>{albumRound=0;albumShow()})}
+const albumItems=[['couple','Женя и Серёжа'],['manyunya','Женя с ребёнком'],['friends','Общее фото']];
+const questions=['Где Женя с маленькой Манюней?','На каком фото Серёжа в футболке DAD?'];
+const correct=['manyunya','friends'];
+function albumShow(){hide();mode='album';$('overlay').className='overlay album';setHud('02 / СЕМЕЙНЫЙ АРХИВ','ФОТО '+albumRound+'/2');show('<h2>'+questions[albumRound]+'</h2><div class="albumgrid">'+albumItems.map(([id,label])=>'<button data-photo="'+id+'" aria-label="'+label+'"><img src="assets/'+id+'.jpg" alt="'+label+'"><span>'+label+'</span></button>').join('')+'</div><p class="feedback" id="feedback">Выбери снимок.</p>');document.querySelectorAll('[data-photo]').forEach(b=>b.onclick=()=>albumPick(b.dataset.photo));info('Дания, Канада, свадьбы, дети: у этой дружбы большой архив.')}
+function albumPick(id){if(mode!=='album')return;if(id!==correct[albumRound]){buzz(130);$('feedback').textContent=albumRound===0?'Ищи фото, на котором Женя целует маленькую Манюню.':'Подсказка: Серёжа в серой футболке с большими буквами.';return}buzz(780);$('overlay').className='overlay';if(albumRound===0){world='album';talk([m('Это я?!'),z('Да.'),m('Только не показывай эту фотографию моим друзьям.'),z('Хорошо. Своим я уже показывала.'),m('Мам!')],()=>{albumRound=1;albumShow()})}else{digits.push(1);chime();setHud('02 / СЕМЕЙНЫЙ АРХИВ','КОД: 41·');talk([m('А вот папа в футболке DAD.'),ser('Удобно. Не приходится каждый раз представляться.'),['ИГРА','Вторая цифра: 1. Следующая остановка: Лондон, где готовили подарок.']],londonIntro)}}
+function londonIntro(){hide();world='london';mode='london';$('overlay').className='overlay london';setHud('03 / LONDON','КОД: 41·');show('<div class="overline">ЛОНДОН · ЛЕТНИЙ ВИЗИТ</div><img class="endphoto" src="assets/london.jpg" alt="Разговор в саду"><p>Женя остановилась у Вити и Алсу во время командировки.</p>' );advanceHint()}
+function londonTalk(){talk([a('Витя, ты закончил поздравление для Жени?'),v('Почти. Осталось немного поработать над диалогами.'),a('А что не так с диалогами?'),v('Они недостаточно смешные.'),a('Покажи.'),a('...Да, поработай ещё.'),['ИГРА','Последняя цифра ещё у Вити. Он обещал отдать её после чая. Отнеси ему кружку через сад.'],z('Хорошо. Хотя обычно на день рождения чай приносят имениннице.')],platformStart)}
+function platformStart(){hide();$('overlay').className='overlay';mode='platform';world='london';px=32;py=0;vel=0;grounded=true;tea=true;teaBumps=0;elapsed=0;objects=[{x:108,w:22,h:19},{x:194,w:28,h:26},{x:274,w:19,h:18}];setHud('03 / LONDON','ЧАЙ → ВИТЯ');info('◀ ▶ движение, A / ↑ прыжок. Доберись с кружкой до Вити справа.');$('controls').hidden=false;$('controls').querySelector('[data-key=jump]').style.visibility='visible'}
+function platformEnd(){if(mode!=='platform')return;digits.push(7);chime();setHud('03 / LONDON','КОД: 417');talk([v('Спасибо! Вот последняя цифра: семь.'),z('Это всё?'),v('Да. Я хотел добавить ещё уровень про таможню.'),a('Витя.'),v('Но не добавил.'),['ИГРА','Третья цифра: 7. Код собран: 417. Возвращаемся к посылке.']],returnHome)}
+function returnHome(){world='home';setHud('MISSISSAUGA','КОД: 417');talk([m('Четыре, один, семь. Я записала. Открывай!'),z('Наконец-то. Надеюсь, там нет ещё одного замка.')],lockScreen)}
+function lockScreen(){hide();info('Введи код, чтобы открыть посылку.');mode='lock';$('overlay').className='overlay';show('<div class="overline">ПОСЫЛКА ИЗ ЛОНДОНА</div><h2>Введите три цифры</h2><p>Из игры: '+digits.join(' · ')+'</p><form id="lockform" class="codeinput"><input id="code" inputmode="numeric" pattern="[0-9]{3}" maxlength="3" aria-label="Три цифры кода" autocomplete="off" required><button class="primary">Открыть</button></form><p id="lockfeedback" aria-live="polite"></p>');$('lockform').onsubmit=e=>{e.preventDefault();if($('code').value===digits.join('')&&digits.join('')==='417'){chime();talk([z('Открылась!'),m('Мам, тут ещё одна записка.'),z('«С днём рождения! Твой подарок: праздничное поздравление. Без дополнительных заданий». '),m('А что, если нажать ещё раз?'),z('Манюня, не рискуй.')],finish)}else{buzz(110);$('lockfeedback').textContent='Не тот код. Подсказка: '+digits.join('')}}}
+function finish(){hide();world='home';mode='end';summer=true;music('celebration');setHud('GAME COMPLETE!','♥ ♥ ♥');info('С днём рождения, Женя!');photo=0;confetti=Array.from({length:80},(_,i)=>({x:(i*71)%W,y:(i*37)%H,k:i%4}));showEnd()}
+const photos=['smile','together','park','wedding','hug','friends','couple','manyunya','london'];function showEnd(){ $('overlay').className='overlay endcard';show('<div class="overline">★ СЮРПРИЗ ОТ ДРУЗЕЙ ★</div><h2 style="color:#ffda68">С ДНЁМ РОЖДЕНИЯ, ЖЕНЯ!</h2><img class="endphoto" id="memory" alt="Семейный архив"><p class="endtext">Как здорово, что одна поездка в Квебек подарила нам столько лет дружбы! Желаем тебе приключений, путешествий, смеха и побольше времени для себя.<br>Витя, Алсу и Катюша ♥</p><div class="gallery"><button id="prevPhoto" aria-label="Предыдущее фото">◀</button><span id="photoCount" aria-live="polite"></span><button id="again">↻ Снова</button><button id="nextPhoto" aria-label="Следующее фото">▶</button></div>');$('again').onclick=()=>{music(null);title()};
+  function changePhoto(step){
+    photo=(photo+step+photos.length)%photos.length;
+    $('memory').src='assets/'+photos[photo]+'.jpg';
+    $('photoCount').textContent='Фото '+(photo+1)+' из '+photos.length;
+  }
+  $('prevPhoto').onclick=()=>changePhoto(-1);
+  $('nextPhoto').onclick=()=>changePhoto(1);
+  changePhoto(0);
+}
+const map={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'jump',' ':'jump',a:'left',d:'right',w:'jump'};addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||(e.target.tagName==='BUTTON'&&e.key==='Enter'))return;if(map[e.key]&&['ski','platform'].includes(mode)){keys[map[e.key]]=true;e.preventDefault()}else if(e.key==='Enter'&&(mode==='dialog'||mode==='london')){e.preventDefault();if(!e.repeat)advance()}else if(e.key==='Enter'&&mode==='title'){e.preventDefault();start()}});addEventListener('keyup',e=>{if(map[e.key])keys[map[e.key]]=false});addEventListener('blur',()=>keys={});document.querySelectorAll('[data-key]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys[b.dataset.key]=true};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>keys[b.dataset.key]=false});let pointer=false;function drag(e){if(mode!=='ski')return;let r=c.getBoundingClientRect();px=Math.max(65,Math.min(319,(e.clientX-r.left)/r.width*W))}c.onpointerdown=e=>{if(mode==='ski'){pointer=true;c.setPointerCapture(e.pointerId);drag(e)}};c.onpointermove=e=>{if(pointer)drag(e)};c.onpointerup=c.onpointercancel=()=>pointer=false;
+function update(dt){t+=dt;noticeT=Math.max(0,noticeT-dt);if(mode==='ski'){elapsed+=dt;dist+=dt*70;px=Math.max(65,Math.min(319,px+((keys.right?1:0)-(keys.left?1:0))*dt*155));gateY+=dt*57;if(!skiHit&&gateY>=144&&gateY<=176&&Math.abs(px-skiGates[skiIndex])<28){skiHit=true;buzz(800);setHud('01 / QUEBEC','ФЛАЖКИ '+(skiIndex+1)+'/3');toast(['ОТЛИЧНЫЙ ПОВОРОТ','ЕЩЁ ОДИН','ФИНИШ!'][skiIndex])}if(gateY>208){if(skiHit){skiIndex++;if(skiIndex===3){skiEnd();return}}else toast('ЕЩЁ РАЗ. БЕЗ ШТРАФА.');gateY=45;skiHit=false}}
+if(mode==='platform'){elapsed+=dt;let dx=((keys.right?1:0)-(keys.left?1:0))*dt*95;if(keys.jump&&grounded){vel=168;grounded=false;buzz(430)}py+=vel*dt;vel-=345*dt;if(py<=0){py=0;vel=0;grounded=true}let nx=Math.max(12,Math.min(365,px+dx));let blocked=objects.find(o=>nx+8>o.x&&nx-8<o.x+o.w&&py<o.h);if(!blocked)px=nx;else if(dx&&noticeT<=0){toast('ПРЫЖОК: A / ↑');buzz(155)}if(px>=333)platformEnd()}
+if(mode==='end')for(let p of confetti){p.y=(p.y+dt*(15+p.k*9))%H;p.x=(p.x+dt*7)%W}}
+function render(){landscape();if(mode==='title')titleScene();if(mode==='ski'){let x=skiGates[skiIndex];if(!skiHit)gate(x,gateY);rect(px-10,184,3,14,'#e45f70');rect(px+8,184,3,14,'#e45f70');sprite('zhenya',px,150,true,.98);rect(px-13,160,2,28,'#525c76');rect(px+13,160,2,28,'#525c76')}
+else if(mode==='platform'){for(let o of objects)planter(o);sprite('victor',347,137,false,1);sprite('zhenya',px,137-py,keys.left||keys.right);rect(px+10,151-py,7,7,C.white);rect(px+17,153-py,2,4,C.white);rect(px+11,152-py,5,1,'#ac7753')}
+else if(mode==='dialog'&&world==='home'){sprite('zhenya',72,89,false,1.3);sprite('sergey',202,98,false,1.1);man(148,98);parcel(265,108)}else if(mode==='dialog'&&world==='ski'){sprite('zhenya',159,97,false,1.3);sprite('sergey',222,97,false,1.3)}else if(mode==='dialog'&&world==='london'){sprite('zhenya',77,89,false,1.3);sprite('alsu',167,89,false,1.3);sprite('victor',260,89,false,1.3)}else if(mode==='dialog'&&world==='album'){sprite('zhenya',100,89,false,1.3);man(180,90);sprite('sergey',265,89,false,1.3)}else if(mode==='lock'){parcel(170,122)}else if(mode==='end'){for(let i=0;i<4;i++)sprite(['zhenya','sergey','alsu','victor'][i],40+i*78+Math.sin(t*7+i)*3,132-Math.abs(Math.sin(t*7+i))*8,true,1.1);man(350,132-Math.abs(Math.sin(t*7))*6);for(let p of confetti)rect(p.x,p.y,3,4,[C.gold,C.pink,C.teal,C.white][p.k])}if(noticeT>0&&['ski','platform'].includes(mode)){rect(25,32,334,18,'#13223de8');txt(notice,192,44,C.gold,9,'center')}}
+function loop(ts){let dt=Math.min(.05,(ts-last)/1000||0);last=ts;update(dt);render();requestAnimationFrame(loop)}title();requestAnimationFrame(loop);
+</script></body></html>
